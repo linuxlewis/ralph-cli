@@ -7,10 +7,17 @@ Ralph is an autonomous AI agent loop that runs Claude Code repeatedly until all 
 ## Installation
 
 ```bash
-npm install -g ralph-cli
+# Clone and install locally
+git clone https://github.com/linuxlewis/ralph-cli.git
+cd ralph-cli
+npm install
+npm run build
+npm link
 ```
 
-Requires:
+This installs `ralph` globally on your PATH.
+
+**Requires:**
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed and authenticated
 - Node.js 18+
 
