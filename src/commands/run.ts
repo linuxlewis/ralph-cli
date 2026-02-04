@@ -122,9 +122,14 @@ async function runIteration(prompt: string, headed: boolean): Promise<{ output: 
     
     let output = '';
     
-    if (!headed) {
-      claude.stdin?.write(prompt);
-      claude.stdin?.end();
+    if (!headed && claude.stdin) {
+      // Write prompt to stdin and properly wait for it to flush
+      claude.stdin.write(prompt, 'utf8', (err) => {
+        if (err) {
+          console.error('Error writing to stdin:', err);
+        }
+        claude.stdin?.end();
+      });
       
       claude.stdout?.on('data', (data) => {
         const text = data.toString();
